@@ -1,0 +1,24 @@
+package com.telusko.Spring_data_jpa_ex;
+
+import com.telusko.Spring_data_jpa_ex.model.Student;
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+
+@Repository
+public interface StudentRepo extends JpaRepository<Student, Integer>
+{
+
+//    @Query("select s from Student s where s.name = ?1")
+
+    //   even if we not write i work behind the scene jpa use dsl
+    // DSL allows us to write type-safe queries using Java code instead of SQL strings
+    //List <Student> findByName(String name);
+    List <Student> findByMarks(int marks);
+
+    List <Student> findByMarksGreaterThan(int marks);
+
+
+}
